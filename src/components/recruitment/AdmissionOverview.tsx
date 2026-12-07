@@ -12,8 +12,8 @@ const FACTS = [
     value: "72 students — 36 Traditional, 36 Software Innovation",
   },
   { label: "Invitations", value: "Emailed in waves starting in January" },
-  { label: "Offers", value: "Sent in waves beginning early March" },
-  { label: "Deadline", value: "April 3, 2026", emphasis: true },
+  { label: "Offers", value: "Sent on a rolling basis from mid-March" },
+  { label: "Deadline", value: "April 2, 2027", emphasis: true },
 ];
 
 export default function AdmissionOverview() {
@@ -48,8 +48,8 @@ export default function AdmissionOverview() {
             >
               Invitations to apply are emailed in waves starting in January —
               they occasionally land in junk mail, so check that folder.
-              Admission offers follow in waves beginning early March, and the
-              application closes April 3, 2026.
+              Admission offers follow on a rolling basis from mid-March, and
+              the application closes April 2, 2027.
             </Typography>
             <Typography
               variant="body1"

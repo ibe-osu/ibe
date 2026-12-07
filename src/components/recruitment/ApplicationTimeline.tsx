@@ -21,19 +21,19 @@ const STEPS: Step[] = [
     body: "Priority deadline for applying to the OSU Honors Program — a prerequisite for IBE consideration.",
   },
   {
-    date: "January – March",
-    title: "Honors Decisions Released",
-    body: "Honors decisions are released on a rolling basis. If you're accepted into Honors, expect an email invitation to apply to IBE.",
+    date: "December 11",
+    title: "Honors Decisions Begin",
+    body: "Honors decisions begin releasing on this date and continue on a rolling basis. If you're accepted into Honors, expect an email invitation to apply to IBE.",
   },
   {
     date: "January – April",
     title: "Virtual Information Sessions",
-    body: "The IBE recruitment team holds virtual information sessions throughout the spring. Fill out the interest form above to be invited.",
+    body: "The IBE recruitment team holds virtual information sessions throughout the spring. Dates are coming soon — fill out the interest form above to be invited.",
   },
   {
-    date: "Early March",
+    date: "Mid-March",
     title: "Admission Offers Begin",
-    body: "Offers of admission into the IBE Program are released in waves starting in early March.",
+    body: "Offers of admission into the IBE Program are released on a rolling basis from mid-March until after the application deadline.",
   },
   {
     date: "Late March",
@@ -41,15 +41,20 @@ const STEPS: Step[] = [
     body: "All University Honors decisions should be released by the end of March. Watch your inbox — and your junk folder — for the invitation to apply.",
   },
   {
-    date: "April 3, 2026",
+    date: "April 2, 2027",
     title: "IBE Application Deadline",
     body: "The final day to submit your IBE application. Applications received after this date will not be considered.",
+  },
+  {
+    date: "April 15, 2027",
+    title: "LLC Application Deadline",
+    body: "The final day to submit your living-learning community (LLC) application.",
   },
 ];
 
 /**
- * Scroll-driven application timeline: a scarlet spine fills past six dated
- * milestones as the visitor scrolls. Mirrors the home page journey's
+ * Scroll-driven application timeline: a scarlet spine fills past each dated
+ * milestone as the visitor scrolls. Mirrors the home page journey's
  * [date | spine | content] grammar on desktop; the spine moves to the left
  * edge on mobile. The completed state is the CSS default — GSAP only
  * rewinds and scrubs it when motion is allowed — so the timeline is fully
@@ -154,7 +159,7 @@ export default function ApplicationTimeline() {
             mb: { xs: 5, md: 7 },
           }}
         >
-          From the Early Action deadline to the April 3 close, here is how the
+          From the Early Action deadline to the April 2 close, here is how the
           application season unfolds.
         </Typography>
 
