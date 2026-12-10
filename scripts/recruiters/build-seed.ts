@@ -26,6 +26,14 @@ if (!csvPath || !outArg) {
 const out = resolve(outArg);
 refuseTrackedOutput(out);
 
+// Must match the industry CHECK in migration 0009: the alumni INDUSTRIES
+// list minus "Graduate School". Checked here so a typo names its CSV row.
+const RECRUITER_INDUSTRIES = new Set([
+  "Consulting", "Finance & Banking", "Technology", "Consumer Goods & Retail",
+  "Engineering & Manufacturing", "Healthcare", "Energy",
+  "Government & Nonprofit", "Law", "Other",
+]);
+
 const contacts = parseCsv(readFileSync(csvPath, "utf8")).map((r, i) => {
   const row = {
     company: text(r.company),
@@ -39,6 +47,9 @@ const contacts = parseCsv(readFileSync(csvPath, "utf8")).map((r, i) => {
   };
   if (!row.company || !row.industry || !Number.isInteger(row.position) || !(row.name || row.email)) {
     throw new Error(`CSV row ${i + 2}: needs company, industry, position, and a name or email`);
+  }
+  if (!RECRUITER_INDUSTRIES.has(row.industry)) {
+    throw new Error(`CSV row ${i + 2}: unknown industry "${row.industry}"`);
   }
   return row;
 });
