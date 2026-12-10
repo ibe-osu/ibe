@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Alert, Container } from "@mui/material";
+import { lastUpdatedLabel } from "@/lib/lastUpdated";
 import { requireMember } from "@/lib/auth/guards";
 import { createClient } from "@/lib/supabase/server";
 import { inferIndustry } from "@/lib/alumni/industry";
@@ -139,12 +140,5 @@ export default async function AlumniDatabasePage() {
     );
   }
 
-  // The seed stamps every row each time it runs, so the newest updated_at is
-  // when the data was last loaded. Formatted here; the browser gets one string.
-  const newest = data.reduce((max, row) => (row.updated_at > max ? row.updated_at : max), "");
-  const lastUpdated = newest
-    ? new Date(newest).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })
-    : null;
-
-  return <AlumniDirectory alumni={data.map(toDirectoryAlum)} lastUpdated={lastUpdated} />;
+  return <AlumniDirectory alumni={data.map(toDirectoryAlum)} lastUpdated={lastUpdatedLabel(data)} />;
 }

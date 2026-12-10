@@ -227,6 +227,25 @@ const DOMAINS: Record<string, string> = {
   "ball state": "bsu.edu",
   baruch: "baruch.cuny.edu",
   "stockholm school of economics": "hhs.se",
+  // Companies in the recruiter database (/members/recruiter-database).
+  a16z: "a16z.com",
+  "andreessen horowitz": "a16z.com",
+  abb: "abb.com",
+  accel: "accel.com",
+  amend: "amendllc.com",
+  anduril: "anduril.com",
+  bmw: "bmw.com",
+  cenovus: "cenovus.com",
+  cmta: "cmta.com",
+  "davey resource group": "davey.com",
+  infoverity: "infoverity.com",
+  millerknoll: "millerknoll.com",
+  "ohio innovation fund": "ohioinnovationfund.com",
+  rev1: "rev1ventures.com",
+  "texas instruments": "ti.com",
+  "vouch insurance": "vouch.us",
+  "wendy's": "wendys.com",
+  "worthington steel": "worthingtonsteel.com",
 };
 
 // Ignored when matching ("Pure Storage, Inc." matches "pure storage").
