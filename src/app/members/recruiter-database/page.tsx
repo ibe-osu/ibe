@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Alert, Container } from "@mui/material";
+import { lastUpdatedLabel } from "@/lib/lastUpdated";
 import { requireMember } from "@/lib/auth/guards";
 import { createClient } from "@/lib/supabase/server";
 import { groupByCompany, type RecruiterRow } from "@/lib/recruiters/directory";
@@ -40,10 +41,5 @@ export default async function RecruiterDatabasePage() {
     );
   }
 
-  const newest = data.reduce((max, row) => (row.updated_at > max ? row.updated_at : max), "");
-  const lastUpdated = newest
-    ? new Date(newest).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })
-    : null;
-
-  return <RecruiterDirectory companies={groupByCompany(data)} lastUpdated={lastUpdated} />;
+  return <RecruiterDirectory companies={groupByCompany(data)} lastUpdated={lastUpdatedLabel(data)} />;
 }

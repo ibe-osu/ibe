@@ -2,9 +2,10 @@
 
 import NavButton from "@/components/general/NavButton";
 import { useAuthState } from "@/lib/auth/useAuthState";
+import { MEMBER_NAV_LINKS } from "./memberLinks";
 
 /**
- * "Members" (calendar, resources), "Alumni Database" and "Recruiters" — signed-in members only. Deliberately
+ * MEMBER_NAV_LINKS (./memberLinks.ts): signed-in members only. Deliberately
  * render nothing while signed out or loading, rather than a disabled state:
  * these links don't exist for a signed-out visitor, full stop.
  *
@@ -18,9 +19,11 @@ export default function AuthNavLinks() {
 
   return (
     <>
-      <NavButton href="/members">Members</NavButton>
-      <NavButton href="/members/alumni-database">Alumni Database</NavButton>
-      <NavButton href="/members/recruiter-database">Recruiters</NavButton>
+      {MEMBER_NAV_LINKS.map((l) => (
+        <NavButton key={l.href} href={l.href}>
+          {l.label}
+        </NavButton>
+      ))}
     </>
   );
 }

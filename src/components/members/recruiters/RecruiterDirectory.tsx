@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { memo, useDeferredValue, useMemo, useState } from "react";
 import {
   Box,
   Button,
@@ -14,9 +14,10 @@ import {
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import type { Industry } from "@/lib/alumni/industry";
+import { matchesQuery, parseQuery } from "@/lib/alumni/directory";
 import {
+  companySearchText,
   industryCounts,
-  matchesCompany,
   type RecruiterCompany,
   type RecruiterContact,
 } from "@/lib/recruiters/directory";
@@ -39,15 +40,20 @@ export default function RecruiterDirectory({ companies, lastUpdated }: Recruiter
   const deferredQuery = useDeferredValue(query);
   const [industry, setIndustry] = useState<Industry | null>(null);
 
-  const industries = useMemo(() => industryCounts(companies), [companies]);
-  const results = useMemo(
-    () =>
-      companies.filter(
-        (c) => (!industry || c.industry === industry) && matchesCompany(c, deferredQuery),
-      ),
-    [companies, industry, deferredQuery],
+  const { industries, searchText, contactCount } = useMemo(
+    () => ({
+      industries: industryCounts(companies),
+      searchText: new Map(companies.map((c) => [c, companySearchText(c)])),
+      contactCount: companies.reduce((n, c) => n + c.contacts.length, 0),
+    }),
+    [companies],
   );
-  const contactCount = companies.reduce((n, c) => n + c.contacts.length, 0);
+  const results = useMemo(() => {
+    const q = parseQuery(deferredQuery);
+    return companies.filter(
+      (c) => (!industry || c.industry === industry) && matchesQuery(searchText.get(c)!, q),
+    );
+  }, [companies, searchText, industry, deferredQuery]);
 
   const clearAll = () => {
     setQuery("");
@@ -162,8 +168,8 @@ export default function RecruiterDirectory({ companies, lastUpdated }: Recruiter
   );
 }
 
-function CompanyCard({ company: c }: { company: RecruiterCompany }) {
-  const tags = [c.sponsorship, c.alumniAtCompany && "IBE alumni here"].filter(Boolean) as string[];
+// Memoized so typing in the search box doesn't re-render every card.
+const CompanyCard = memo(function CompanyCard({ company: c }: { company: RecruiterCompany }) {
   return (
     <Box
       component="article"
@@ -184,17 +190,10 @@ function CompanyCard({ company: c }: { company: RecruiterCompany }) {
         </Box>
       </Box>
 
-      {tags.length > 0 && (
+      {(c.sponsorship || c.alumniAtCompany) && (
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mt: 1.5 }}>
-          {tags.map((t) => (
-            <Chip
-              key={t}
-              label={t}
-              size="small"
-              variant="outlined"
-              color={t === "IBE alumni here" ? "default" : "primary"}
-            />
-          ))}
+          {c.sponsorship && <Chip label={c.sponsorship} size="small" variant="outlined" color="primary" />}
+          {c.alumniAtCompany && <Chip label="IBE alumni here" size="small" variant="outlined" />}
         </Box>
       )}
 
@@ -211,7 +210,7 @@ function CompanyCard({ company: c }: { company: RecruiterCompany }) {
       </Stack>
     </Box>
   );
-}
+});
 
 function Contact({ contact: p }: { contact: RecruiterContact }) {
   const email = p.email && (

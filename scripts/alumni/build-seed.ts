@@ -13,9 +13,8 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { jsonLiteral, parseCsv, refuseTrackedOutput, type Row } from "../lib/seed.ts";
+import { jsonLiteral, parseCsv, refuseTrackedOutput, type Row, text } from "../lib/seed.ts";
 
-const text = (v: string | undefined) => v?.trim() || null;
 const list = (...values: (string | undefined)[]) =>
   values.flatMap((v) => (v ?? "").split(";").map((s) => s.trim()).filter(Boolean));
 const year = (v: string | undefined) => {

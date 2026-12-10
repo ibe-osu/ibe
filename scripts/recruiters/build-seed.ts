@@ -16,7 +16,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { jsonLiteral, parseCsv, refuseTrackedOutput } from "../lib/seed.ts";
+import { jsonLiteral, parseCsv, refuseTrackedOutput, text } from "../lib/seed.ts";
 
 const [csvPath, outArg] = process.argv.slice(2);
 if (!csvPath || !outArg) {
@@ -26,7 +26,6 @@ if (!csvPath || !outArg) {
 const out = resolve(outArg);
 refuseTrackedOutput(out);
 
-const text = (v: string | undefined) => v?.trim() || null;
 
 const contacts = parseCsv(readFileSync(csvPath, "utf8")).map((r, i) => {
   const row = {

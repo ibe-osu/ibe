@@ -59,13 +59,10 @@ export function industryCounts(companies: RecruiterCompany[]): { industry: Indus
   })).filter((x) => x.count > 0);
 }
 
-/** Every word of the query must appear in the company's name, industry or a contact. */
-export function matchesCompany(c: RecruiterCompany, query: string): boolean {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return true;
-  const text = [c.company, c.industry, c.sponsorship, ...c.contacts.flatMap((p) => [p.name, p.role])]
+/** What the search box matches against, with the alumni database's query rules. */
+export function companySearchText(c: RecruiterCompany): string {
+  return [c.company, c.industry, c.sponsorship, ...c.contacts.flatMap((p) => [p.name, p.role])]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
-  return words.every((w) => text.includes(w));
 }

@@ -15,6 +15,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import Link from "next/link";
 import Image from "next/image";
 import { useAuthState } from "@/lib/auth/useAuthState";
+import { MEMBER_NAV_LINKS } from "@/components/auth/memberLinks";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
@@ -29,16 +30,9 @@ export default function MobileMenuButton() {
     { href: "/recruitment", label: "Join Us" },
     { href: "/alumni", label: "Alumni" },
     { href: "/student-life", label: "Student Life" },
-    // "Members", "Alumni Database" and "Recruiters" are signed-in-only, same rule as
-    // the desktop nav (src/components/auth/AuthNavLinks.tsx) — nothing
+    // Signed-in-only, same list as the desktop nav — nothing
     // security-sensitive rides on this list, just what's shown.
-    ...(auth.status === "signed-in"
-      ? [
-          { href: "/members", label: "Members" },
-          { href: "/members/alumni-database", label: "Alumni Database" },
-          { href: "/members/recruiter-database", label: "Recruiters" },
-        ]
-      : []),
+    ...(auth.status === "signed-in" ? MEMBER_NAV_LINKS : []),
     auth.status === "signed-in"
       ? { href: "#signout", label: "Sign Out" }
       : { href: "/login", label: "Log In" },

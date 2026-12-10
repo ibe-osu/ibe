@@ -8,6 +8,9 @@ import { dirname } from "node:path";
 
 export type Row = Record<string, string>;
 
+/** A trimmed CSV cell, or null when blank. */
+export const text = (v: string | undefined) => v?.trim() || null;
+
 // RFC 4180: quoted fields may hold commas, newlines and "" escapes.
 export function parseCsv(text: string): Row[] {
   const records: string[][] = [];
