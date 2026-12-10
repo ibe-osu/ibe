@@ -5,5 +5,4 @@
 export const MEMBER_NAV_LINKS = [
   { href: "/members", label: "Members" },
   { href: "/members/alumni-database", label: "Alumni Database" },
-  { href: "/members/recruiter-database", label: "Recruiters" },
 ] as const;
