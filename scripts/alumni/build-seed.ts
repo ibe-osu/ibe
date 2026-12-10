@@ -11,55 +11,9 @@
  * touched, and an email flagged as bounced is left out. The output holds
  * personal data, so the script refuses to write it anywhere git would track.
  */
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-
-type Row = Record<string, string>;
-
-// RFC 4180: quoted fields may hold commas, newlines and "" escapes.
-function parseCsv(text: string): Row[] {
-  const records: string[][] = [];
-  let record: string[] = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (c === '"') {
-        quoted = false;
-      } else {
-        field += c;
-      }
-    } else if (c === '"') {
-      quoted = true;
-    } else if (c === ",") {
-      record.push(field);
-      field = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      record.push(field);
-      records.push(record);
-      record = [];
-      field = "";
-    } else {
-      field += c;
-    }
-  }
-  if (field || record.length) {
-    record.push(field);
-    records.push(record);
-  }
-
-  const [header, ...rows] = records;
-  const keys = header.map((h) => h.replace(/^﻿/, "").trim());
-  return rows
-    .filter((r) => r.some((v) => v.trim()))
-    .map((r) => Object.fromEntries(keys.map((k, i) => [k, r[i] ?? ""])));
-}
+import { resolve } from "node:path";
+import { jsonLiteral, parseCsv, refuseTrackedOutput, type Row } from "../lib/seed.ts";
 
 const text = (v: string | undefined) => v?.trim() || null;
 const list = (...values: (string | undefined)[]) =>
@@ -102,17 +56,6 @@ function gradProgram(raw: string, sourceRow: number) {
     throw new Error(`source row ${sourceRow}: unrecognized "in progress" phrasing`);
   }
   return { program: text(program), in_progress: program !== raw };
-}
-
-function refuseTrackedOutput(path: string) {
-  try {
-    execFileSync("git", ["check-ignore", "-q", path], { cwd: dirname(path) });
-  } catch (err) {
-    // 1 = inside a repo and not ignored. 128 = not in a repo at all, fine.
-    if ((err as { status?: number }).status === 1) {
-      throw new Error(`${path} is not git-ignored; write the seed into private/`);
-    }
-  }
 }
 
 const [alumniCsv, jobsCsv, outArg] = process.argv.slice(2);
@@ -176,12 +119,6 @@ const jobs = parseCsv(readFileSync(jobsCsv, "utf8")).map((r) => {
     note: title || company ? null : text(r.raw),
   };
 });
-
-function jsonLiteral(value: unknown) {
-  const json = JSON.stringify(value);
-  if (json.includes("$seed$")) throw new Error("data contains the $seed$ quote tag");
-  return `$seed$${json}$seed$::jsonb`;
-}
 
 // The alumni object's keys are the column list, so the SQL can't drift from
 // it. source_row is the conflict key, so it is inserted but never updated.

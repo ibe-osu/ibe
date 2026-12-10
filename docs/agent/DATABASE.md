@@ -44,6 +44,9 @@ alumni             one row per alum: name, class_year (null = unknown), college 
 alumni_jobs        job history, position 0 = most recent; title, company, start_label,
                    end_label ("Aug 2022", "Present"), location, note
 alumni_education   graduate school: institution, program, year, in_progress
+recruiter_contacts one row per contact at a partner company (0009): company, industry,
+                   sponsorship, alumni_at_company, position (0 = main contact), name,
+                   role, email; unique (company, position)
 ```
 
 Enums: `user_role` (`member`, `admin`) and `user_status` (`active`,
@@ -83,7 +86,7 @@ Policies:
 - `invite_codes`, `invite_redemptions`: admin only. App code never reads
   `secret_hash`.
 - `rate_limits`: no policies at all; only the function touches it.
-- `alumni`, `alumni_jobs`, `alumni_education`: any active member selects;
+- `alumni`, `alumni_jobs`, `alumni_education`, `recruiter_contacts`: any active member selects;
   insert, update, and delete are admin only, one policy per command (a
   `for all` admin policy would be a second SELECT policy on every read).
 - Grants (0006): `anon` has none on any `public` table; `authenticated`
@@ -119,6 +122,18 @@ future work:
   UI renders it as a link without re-checking.
 - Loading is an officer task (the app has no secret key). The SQL editor
   and `supabase db query` run as `postgres`, which bypasses RLS.
+
+## The recruiter database (0009)
+
+- Every active member sees every contact, email included, by the VP's
+  decision (2026-12-09). Corporate relations' internal columns (outreach
+  wave, RSVP, lunch tables, relationship status) are never loaded.
+- The source is corporate relations' spreadsheet, normalized by hand into
+  `private/recruiter-contacts.csv` (one row per contact, industries mapped
+  to the alumni directory's buckets). `scripts/recruiters/build-seed.ts`
+  turns it into SQL that replaces every row in one transaction.
+- Company logos come from the same map as the alumni directory
+  (`src/lib/alumni/logos.ts`).
 
 ## The signup flow, end to end
 
