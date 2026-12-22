@@ -26,9 +26,9 @@ const STEPS: Step[] = [
     body: "Honors decisions begin releasing on this date and continue on a rolling basis. If you're accepted into Honors, expect an email invitation to apply to IBE.",
   },
   {
-    date: "January – April",
+    date: "January 24 – March 28",
     title: "Virtual Information Sessions",
-    body: "The IBE recruitment team holds virtual information sessions throughout the spring. Dates are coming soon — fill out the interest form above to be invited.",
+    body: "Hear from current IBE students and ask questions live. Dates, times, and the Zoom link are listed above.",
   },
   {
     date: "Mid-March",
