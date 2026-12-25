@@ -1,5 +1,6 @@
-import { Box, Button, Container, Typography } from "@mui/material";
+import { Box, Container, Typography } from "@mui/material";
 import Reveal from "@/components/general/Reveal";
+import ZoomJoinButton from "./ZoomJoinButton";
 
 const SESSIONS = [
   { date: "Sunday, January 24", time: "12:00 – 12:45 PM" },
@@ -7,12 +8,6 @@ const SESSIONS = [
   { date: "Sunday, March 7", time: "2:00 – 2:45 PM" },
   { date: "Sunday, March 28", time: "4:00 – 4:45 PM" },
 ];
-
-const ZOOM = {
-  url: "https://osu.zoom.us/j/98517350824?pwd=1ePql7QGBGjAaoXwobN5r2UD10Jy3Q.1",
-  meetingId: "985\u00a01735\u00a00824",
-  password: "919834",
-};
 
 export default function InfoSessions() {
   return (
@@ -61,22 +56,7 @@ export default function InfoSessions() {
               student community, and career outcomes. You&rsquo;ll also have
               the chance to ask questions during a live Q&amp;A session.
             </Typography>
-            <Button
-              component="a"
-              href={ZOOM.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{ px: "1.75rem", mt: 4 }}
-            >
-              Join on Zoom
-            </Button>
-            <Typography
-              variant="body2"
-              sx={{ color: "text.secondary", mt: 2 }}
-            >
-              Every session uses the same link. Meeting ID: {ZOOM.meetingId}.
-              Password: {ZOOM.password}.
-            </Typography>
+            <ZoomJoinButton />
           </Reveal>
 
           <Reveal>
