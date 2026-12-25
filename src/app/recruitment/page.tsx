@@ -1,5 +1,6 @@
 import RecruitmentTop from "@/components/recruitment/RecruitmentTop";
 import AdmissionOverview from "@/components/recruitment/AdmissionOverview";
+import InfoSessions from "@/components/recruitment/InfoSessions";
 import ApplicationTimeline from "@/components/recruitment/ApplicationTimeline";
 import InfoCardSection from "@/components/recruitment/InfoCardSection";
 import FAQSection, { faqItems } from "@/components/recruitment/FAQSection";
@@ -36,6 +37,7 @@ export default function Recruitment() {
       />
       <RecruitmentTop />
       <AdmissionOverview />
+      <InfoSessions />
       <ApplicationTimeline />
       <InfoCardSection />
       <FAQSection />
